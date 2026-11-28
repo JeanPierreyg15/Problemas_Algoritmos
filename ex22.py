@@ -71,4 +71,13 @@ def piedra_papel_tijera():
 
 piedra_papel_tijera()
 
-    
+
+'''
+Observaciones:
+* Falta mostrar la elección de la máquina en cada partida.
+* Quizá no es lo más práctico pedir que ingrese la palabra completa de "piedra", "papel" o "tijera", se podría permitir ingresar un código como "a,b,c" o "1,2,3", y también imprimir el menú en cada partida para que siempre sepa qué opción es cada una.
+* Falta ingresar la cantidad de partidas a jugar. No olvides mostrar la información de la partida jaja.
+* Si bien estás manejando errores, fíjate que como es un juego, si se equivoca debería volver a pedirle que ingrese el dato, y solo que salga del juego si es explícitamente quiere hacerlo.
+* También tratar de hacer que se vea bonito jaja, podrías apoyarte de viñetas "*", ">", "+", "-" y emojis.
+* Falta más modularización de la lógica en funciones con responsabilidad única.
+'''
