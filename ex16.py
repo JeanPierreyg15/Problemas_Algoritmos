@@ -15,6 +15,8 @@ def desplazar_letras(texto):
             return print("No puede ingresar cadenas vacías")
         
         abc_min = "abcdefghijklmnñopqrstuvwxyz"
+        # Fíjate que este es lo mismo que el de arriba
+        # Entonces sería mejor solo: abc_may = abc_min.upper()
         abc_may = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ"
 
         palabra_nueva = ""

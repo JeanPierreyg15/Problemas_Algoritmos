@@ -36,4 +36,6 @@ Revisión:
 
 """
 Nota : No hice cambios , lo hice con las listas solo por intentar hacerlo diferente del min y max xd
+
+Jaja vale, igual, considera siempre optar por la solución más equilabrada entre simple, óptima y legible.
 """

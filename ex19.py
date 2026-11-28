@@ -12,6 +12,7 @@ def convertir_texto(texto,cantidad):
     try:
         int(cantidad)
         palabras = texto.split(" ")
+        # Fíjate que esto no se usa
         todos_segmentos_texto_rellenado = []
 
         for palabra in palabras:

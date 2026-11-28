@@ -37,7 +37,7 @@ def detectar_anagrama(primera_palabra,segunda_palabra):
     except AttributeError:
         return print("Debes ingresar solamente textos")
 
-detectar_anagrama("aab","abb")
+detectar_anagrama("armar","ramar")
 
 '''
 Revisión:
@@ -46,4 +46,11 @@ Revisión:
 * Está fallando con:
     - armar, rama (falta 1 letra)
     - armar, ramax (falta 1 letra y sobra 1 letra)
+'''
+
+'''
+Revisión 2:
+
+* ¿Por qué 1 y 0, y no un booleano True o False?
+* Lo más práctico para resolver esto, es colocar ambas cadenas en minúsculas o mayúsculas, ordernarlas en orden ascendente o descendente (siendo que cada caracter tiene su código ASCII: https://elcodigoascii.com.ar/) y luego comparar si son iguales. Si son iguales, entonces son anagramas, de lo contrario no lo son.
 '''
