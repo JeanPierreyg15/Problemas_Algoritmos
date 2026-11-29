@@ -8,7 +8,7 @@ Segunda palabra: “roma”
 
 def detectar_anagrama(primera_palabra,segunda_palabra):
     try:
-        es_anagrama = 1
+        es_anagrama = True
 
         p1 = primera_palabra.strip().lower()
         p2 = segunda_palabra.strip().lower()
@@ -22,13 +22,12 @@ def detectar_anagrama(primera_palabra,segunda_palabra):
         if (len(p1)!=len(p2)):
             return print("No son anagramas")
 
-        lista_segunda_palabra = list(p2)
-        for i in primera_palabra.lower().strip():
-            if i in lista_segunda_palabra:
-                es_anagrama *=1
-                lista_segunda_palabra.remove(i)
-            else:
-                es_anagrama*=0
+        p1_ordenado = sorted(p1)
+        p2_ordenado = sorted(p2)
+
+        for i in range(0,len(p1)):
+            if p1_ordenado[i] != p2_ordenado[i]:
+                es_anagrama = False
 
         if es_anagrama:
             return print(f"{segunda_palabra} es anagrama de {primera_palabra}")
@@ -37,7 +36,7 @@ def detectar_anagrama(primera_palabra,segunda_palabra):
     except AttributeError:
         return print("Debes ingresar solamente textos")
 
-detectar_anagrama("armar","ramar")
+detectar_anagrama("aab","bba")
 
 '''
 Revisión:

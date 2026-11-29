@@ -17,7 +17,7 @@ def desplazar_letras(texto):
         abc_min = "abcdefghijklmnñopqrstuvwxyz"
         # Fíjate que este es lo mismo que el de arriba
         # Entonces sería mejor solo: abc_may = abc_min.upper()
-        abc_may = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ"
+        abc_may = abc_min.upper()
 
         palabra_nueva = ""
 

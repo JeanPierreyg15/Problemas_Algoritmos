@@ -12,7 +12,7 @@ def cifrar_texto(texto):
         if not texto.strip():
             return print("No puede ingresar un texto vacio")
         # Código muerto x2
-        texto_sin_espaciado = texto.strip()
+        # Me habia olvidado borrarlo xdd
         texto_cifrado = ""
         for letra in texto:
             if letra == " ":

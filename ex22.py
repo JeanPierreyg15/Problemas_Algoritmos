@@ -7,67 +7,89 @@ Crear un juego de piedra, papel o tijera, que dada una cantidad de partidas, se 
 
 
 def piedra_papel_tijera():
-    seguir_jugando = True
+    contador = 1
     contador_victorias = 0
     contador_derrotas = 0
     contador_empate = 0
-    while(seguir_jugando):
-        opcion_jugador = input("Ingrese si elige piedra , papel o tijera: ")
+    opciones = {1:"piedra",2:"papel",3:"tijera"}
+    emojis = {1:"✊",2:"✋",3:"✌️"}
 
-        if (opcion_jugador.lower().strip() != "piedra" and opcion_jugador.lower().strip() != "tijera"
-            and opcion_jugador.lower().strip() != "papel"):
-            seguir_jugando = False
-            print("Ingrese una opción correcta . Saliendo del juego")
+    partidas_a_jugar = int(input("Ingrese la cantidad de partidas que quiere jugar: "))
+
+    while(contador<=partidas_a_jugar):
+        mostrar_menu()
+        opcion_jugador = int(input("Ingrese una opcion: "))
+
+        if (opcion_jugador>3 or opcion_jugador<1):
+            contador+=1
+            print("Ingrese una opción correcta")
             continue
+        
+        opcion_maquina = random.randint(1,3)
 
-        opcion_maquina = random.choice(["piedra","papel","tijera"])
+        mensaje = f"Tu elegiste : {opciones[opcion_jugador]}{emojis[opcion_jugador]} \n vs \nLa maquina eligio: {opciones[opcion_maquina]}{emojis[opcion_maquina]}"
 
-        if opcion_jugador == "piedra":
-            if opcion_maquina == "papel":
+        if opcion_jugador == 1:
+            if opcion_maquina == 2:
+                print(mensaje)
                 contador_derrotas +=1
                 print("PERDISTE")
-            elif opcion_maquina == "tijera":
+            elif opcion_maquina == 3:
+                print(mensaje)
                 contador_victorias +=1
                 print("GANASTE")
             else:
+                print(mensaje)
                 contador_empate +=1
                 print("ES UN EMPATE")
-        elif opcion_jugador == "papel":
-            if opcion_maquina == "tijera":
+
+        elif opcion_jugador == 2:
+            if opcion_maquina == 3:
+                print(mensaje)
                 contador_derrotas +=1
                 print("PERDISTE")
-            elif opcion_maquina == "piedra":
+            elif opcion_maquina == 1:
+                print(mensaje)
                 contador_victorias +=1
                 print("GANASTE")
             else:
+                print(mensaje)
                 contador_empate +=1
                 print("ES UN EMPATE")
         else:
-            if opcion_maquina == "piedra":
+            if opcion_maquina == 1:
+                print(mensaje)
                 contador_derrotas +=1
                 print("PERDISTE")
-            elif opcion_maquina == "papel":
+            elif opcion_maquina == 2:
+                print(mensaje)
                 contador_victorias +=1
                 print("GANASTE")
             else:
+                print(mensaje)
                 contador_empate +=1
                 print("ES UN EMPATE")
+        contador +=1
+    
+    contador_final(contador_derrotas,contador_victorias,contador_empate)
 
-        continuar = input("Desea seguir jugando?(si/no): ")
+def mostrar_menu():
+    print("="*20)
+    print("Bienvenido al juego de piedra , papel o tijera")
+    print("Deberas elegir una opción")
+    print("Opciones:")
+    print("1 : Piedra")
+    print("2 : Papel")
+    print("3 : Tijera")
+    print("="*20)
 
-        if (continuar.lower().strip()=="no"):
-            seguir_jugando = False
-            print("Saliendo del juego")
-        elif (continuar.lower().strip()=="si"):
-            print("Se continuara jugando")
-        else:
-            seguir_jugando = False
-            print("Opción incorrecta . Saliendo del juego")
-
+def contador_final(contador_derrota,contador_victoria,contador_empate):
+    print("="*20)
     print("CONTADOR FINAL:")
-    print(f"Cantidad de victorias: {contador_victorias}")        
-    print(f"Cantidad de derrotas: {contador_derrotas}")
+    print(f"Cantidad de victorias: {contador_victoria}")                
+    print(f"Cantidad de derrotas: {contador_derrota}")
     print(f"Cantidad de empates: {contador_empate}")
+    print("="*20)
 
 piedra_papel_tijera()
 
