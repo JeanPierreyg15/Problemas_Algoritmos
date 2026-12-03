@@ -13,6 +13,13 @@ def piedra_papel_tijera():
     contador_empate = 0
     opciones = {1:"piedra",2:"papel",3:"tijera"}
     emojis = {1:"✊",2:"✋",3:"✌️"}
+    PERDISTE = "PERDISTE"
+    GANASTE = "GANASTE"
+    EMPATE = "ES UN EMPATE"
+    piedra = 1
+    papel = 2
+    tijera = 3
+    REGLAS_VICTORIA = {piedra:tijera,papel:piedra,tijera:papel}
 
     partidas_a_jugar = int(input("Ingrese la cantidad de partidas que quiere jugar: "))
 
@@ -25,52 +32,23 @@ def piedra_papel_tijera():
             print("Ingrese una opción correcta")
             continue
         
-        opcion_maquina = random.randint(1,3)
+        opcion_maquina = random.choice([piedra,papel,tijera])
 
         mensaje = f"Tu elegiste : {opciones[opcion_jugador]}{emojis[opcion_jugador]} \n vs \nLa maquina eligio: {opciones[opcion_maquina]}{emojis[opcion_maquina]}"
 
-        if opcion_jugador == 1:
-            if opcion_maquina == 2:
-                print(mensaje)
-                contador_derrotas +=1
-                print("PERDISTE")
-            elif opcion_maquina == 3:
-                print(mensaje)
-                contador_victorias +=1
-                print("GANASTE")
-            else:
-                print(mensaje)
-                contador_empate +=1
-                print("ES UN EMPATE")
-
-        elif opcion_jugador == 2:
-            if opcion_maquina == 3:
-                print(mensaje)
-                contador_derrotas +=1
-                print("PERDISTE")
-            elif opcion_maquina == 1:
-                print(mensaje)
-                contador_victorias +=1
-                print("GANASTE")
-            else:
-                print(mensaje)
-                contador_empate +=1
-                print("ES UN EMPATE")
+        if opcion_jugador == opcion_maquina:
+            contador_empate+=1
+            print(mensaje)
+            print(EMPATE)
+        elif REGLAS_VICTORIA[opcion_jugador] == opcion_maquina:
+            contador_victorias+=1
+            print(mensaje)
+            print(GANASTE)
         else:
-            if opcion_maquina == 1:
-                print(mensaje)
-                contador_derrotas +=1
-                print("PERDISTE")
-            elif opcion_maquina == 2:
-                print(mensaje)
-                contador_victorias +=1
-                print("GANASTE")
-            else:
-                print(mensaje)
-                contador_empate +=1
-                print("ES UN EMPATE")
-        contador +=1
-    
+            contador_derrotas+=1
+            print(mensaje)
+            print(PERDISTE)
+        contador += 1
     contador_final(contador_derrotas,contador_victorias,contador_empate)
 
 def mostrar_menu():
